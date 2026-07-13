@@ -33,6 +33,7 @@ def add_employee(db : Session, add : EmployeeResponseDTO):
         db.refresh(new_employee)
         return new_employee
     except Exception:
+        db.rollback()
         raise HTTPException(status_code=400,detail="Thêm thất bại")
 
 def update_to_employee(db : Session,employee_id : int ,up: EmployeeUpdate):
